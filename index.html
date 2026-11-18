@@ -55,10 +55,10 @@
               view += `
                 <div class="movie">
                    <div class="movie-img">
-                        <img data-my-id="${i}" src="${movies[i].thumbnail}" onerror="this.src='files/noimage.png'"/>
+                        <img data-my-id="${i}" src="${escapeText(movies[i].thumbnail)}" onerror="this.src='files/noimage.png'"/>
                    </div>
                    <div class="title">
-                       ${movies[i].title || "<em>No title</em>"}
+                       ${escapeText(movies[i].title) || "<em>No title</em>"}
                    </div>
                    <div class="actions">
                         <button class="show" data-my-id="${i}">show</button>
@@ -74,6 +74,7 @@
                      <button class="new">add</button>
                      <button class="reset">reset</button>
                      <button class="tmdb-open">Buscar películas</button>
+                     <button class="my-keywords">Mis palabras clave</button>
 
                </div>`;
 
@@ -87,17 +88,17 @@
                 <div class="field">
                 Title <br>
                 <input  type="text" id="title" placeholder="Title" 
-                        value="${movie.title}">
+                        value="${escapeText(movie.title)}">
                 </div>
                 <div class="field">
                 Director <br>
                 <input  type="text" id="director" placeholder="Director" 
-                        value="${movie.director}">
+                        value="${escapeText(movie.director)}">
                 </div>
                 <div class="field">
                 Thumbnail <br>
                 <input  type="text" id="thumbnail" placeholder="Thumbnail URL" 
-                        value="${movie.thumbnail}">
+                        value="${escapeText(movie.thumbnail)}">
                 </div>
                 <div class="actions">
                     <button class="update" data-my-id="${i}">
@@ -113,13 +114,14 @@
         
         const showView = (movie) => {
           return `
-           <h2>${movie.title}</h2>
+           <h2>${escapeText(movie.title)}</h2>
 
-          <p>Director: ${movie.director}</p>
+          <p>Director: ${escapeText(movie.director)}</p>
 
-          <img src="${movie.thumbnail}" width="200">
+          <img src="${escapeText(movie.thumbnail)}" width="200">
 
           <div class="actions">
+            <button class="keywords" data-id="${Number(movie.tmdbId) || ''}">Palabras clave</button>
             <button class="index">Back</button>
           </div>`;
         }
