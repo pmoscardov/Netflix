@@ -121,12 +121,12 @@ const searchContr = async (query) => {
 
     try {
         const data = await requestTMDb("/search/movie?language=es-ES&query=" + encodeURIComponent(query));
-        if (loading.isConnected) {
+        if (main.firstElementChild === loading) {
             tmdbResults = data.results || [];
             main.innerHTML = resultsView(tmdbResults);
         }
     } catch {
-        if (loading.isConnected) {
+        if (main.firstElementChild === loading) {
             main.innerHTML = searchView("Error al buscar. Comprueba tu conexión o token.");
         }
     }
@@ -195,7 +195,7 @@ document.addEventListener('click', ev => {
     }
 
     else if (ev.target.matches('.save-keyword')) {
-        saveKeyword(ev.target.dataset.keyword);
+        addKeywordToList(ev.target.dataset.keyword);
         ev.target.disabled = true;
         ev.target.textContent = "Guardada";
     }
@@ -235,21 +235,21 @@ document.addEventListener('keydown', ev => {
 const normalizeKeyword = (word) => word.normalize("NFC").trim().toLowerCase()
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
 
-const uniqueKeywords = (words) => [...new Set(
-    words.filter(word => typeof word === "string").map(normalizeKeyword).filter(Boolean)
+const processKeywords = (keywords) => [...new Set(
+    keywords.filter(word => typeof word === "string").map(normalizeKeyword).filter(Boolean)
 )];
 
 const readMyKeywords = () => {
     try {
         const saved = JSON.parse(localStorage.getItem("my_keywords") || "[]");
-        return Array.isArray(saved) ? uniqueKeywords(saved) : [];
+        return Array.isArray(saved) ? processKeywords(saved) : [];
     } catch {
         return [];
     }
 };
 
-const saveKeyword = (word) => {
-    const words = uniqueKeywords([...readMyKeywords(), word]);
+const addKeywordToList = (word) => {
+    const words = processKeywords([...readMyKeywords(), word]);
     localStorage.setItem("my_keywords", JSON.stringify(words));
 };
 
@@ -276,7 +276,7 @@ const keywordsView = (id, words, back, message = "") => {
     `;
 };
 
-const myKeywordsView = (words) => `
+const myKeywordsView = (words = readMyKeywords()) => `
     <h2>Mis palabras clave</h2>
     <form id="my-keywords-form">
         <label for="my-keyword">Palabra clave</label>
@@ -293,7 +293,7 @@ const myKeywordsView = (words) => `
 `;
 
 const myKeywordsContr = () => {
-    document.getElementById("main").innerHTML = myKeywordsView(readMyKeywords());
+    document.getElementById("main").innerHTML = myKeywordsView();
 };
 
 const keywordsContr = async (id = "", back = "index") => {
@@ -310,12 +310,12 @@ const keywordsContr = async (id = "", back = "index") => {
 
     try {
         const data = await requestTMDb("/movie/" + id + "/keywords");
-        const words = uniqueKeywords(data.keywords.map(keyword => keyword.name));
-        if (loading.isConnected) {
+        const words = processKeywords(data.keywords.map(keyword => keyword.name));
+        if (main.firstElementChild === loading) {
             main.innerHTML = keywordsView(id, words, back, words.length ? "" : "Esta película no tiene palabras clave.");
         }
     } catch (error) {
-        if (loading.isConnected) {
+        if (main.firstElementChild === loading) {
             main.innerHTML = keywordsView(id, [], back, error.message);
         }
     }
@@ -335,7 +335,7 @@ document.addEventListener("submit", ev => {
             return;
         }
 
-        saveKeyword(word);
+        addKeywordToList(word);
         myKeywordsContr();
         document.getElementById("my-keyword").focus();
     }
