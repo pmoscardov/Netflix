@@ -1,0 +1,96 @@
+// =====================================================
+// BOTONES
+// =====================================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $espacio-s;
+  min-height: 44px; // tamaño mínimo cómodo para el dedo
+  padding: 0 20px;
+  border-radius: 999px;
+  font-family: $fuente;
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform $rapida, background $normal, border-color $normal;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &--primary {
+    @include boton($rojo);
+
+    &:hover {
+      background: $rojo-hover;
+    }
+  }
+
+  &--danger {
+    @include boton(#c0392b);
+  }
+
+  &--ghost {
+    @include boton(transparent, $texto);
+    border-color: rgba(255, 255, 255, 0.25);
+
+    &:hover {
+      border-color: $texto;
+      background: rgba(255, 255, 255, 0.06);
+    }
+  }
+}
+
+// Botón de favorito con corazón SVG
+.fav-btn {
+  @include boton(rgba(0, 0, 0, 0.5), $texto);
+  @include centrar-flex;
+  gap: $espacio-s;
+  min-height: 44px;
+  padding: 0 14px;
+  border-color: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  font-family: $fuente;
+  font-weight: bold;
+  cursor: pointer;
+
+  .heart {
+    width: 22px;
+    height: 22px;
+    transition: fill $normal, stroke $normal;
+  }
+
+  &:hover .heart {
+    stroke: $rojo;
+  }
+
+  &.is-saved {
+    border-color: rgba($rojo, 0.6);
+
+    .heart {
+      fill: $rojo;
+      stroke: $rojo;
+    }
+  }
+}
+
+// Partículas de la animación del corazón (las crea JavaScript)
+.fav-btn {
+  position: relative;
+}
+
+.particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 200;
+  width: 7px;
+  height: 7px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: $rojo;
+  pointer-events: none;
+}

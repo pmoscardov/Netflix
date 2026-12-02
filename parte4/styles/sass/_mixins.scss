@@ -1,0 +1,33 @@
+// =====================================================
+// MIXINS (Tema 3.2.2 - SASS: mixins)
+// Funcionan como funciones: agrupan reglas que se repiten.
+// =====================================================
+
+// Superficie de tarjeta con fondo, borde, radio y sombra
+@mixin tarjeta($color-fondo: $superficie) {
+  background: $color-fondo;
+  border: 1px solid $borde;
+  border-radius: $radio;
+  box-shadow: $sombra;
+}
+
+// Botón a partir de un color de fondo y otro de texto
+@mixin boton($color-fondo, $color-texto: #fff) {
+  background: $color-fondo;
+  color: $color-texto;
+  border: 1px solid $color-fondo;
+}
+
+// Centrar contenido con flexbox (Tema 1.5)
+@mixin centrar-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Texto en una sola línea con puntos suspensivos
+@mixin una-linea {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

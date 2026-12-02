@@ -1,0 +1,95 @@
+// =====================================================
+// BASE: estilos generales y tipografía
+// =====================================================
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: $fuente-base;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden; // el scroll está dentro de cada sección
+  font-family: $fuente;
+  line-height: 1.5;
+  color: $texto;
+  background: $fondo;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  margin: 0 0 $espacio-s;
+}
+
+h1 {
+  font-size: 2.4rem;
+
+  @media (min-width: $escritorio) {
+    font-size: 4rem;
+  }
+}
+
+h2 {
+  font-size: 1.7rem;
+
+  @media (min-width: $escritorio) {
+    font-size: 2.4rem;
+  }
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 $espacio-m;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+// Estilos de los iconos SVG en línea (Tema 3.3 - propiedades para SVG)
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Los hijos de enlaces y botones no reciben el clic: así ev.target
+// siempre es el propio enlace o botón (delegación de eventos)
+a *,
+button * {
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 $espacio-s;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $rojo;
+}
+
+.muted {
+  color: $texto-suave;
+}
+
+.link {
+  color: $texto;
+  font-weight: bold;
+
+  &:hover {
+    color: $rojo;
+  }
+}

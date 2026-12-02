@@ -1,0 +1,120 @@
+// =====================================================
+// PÓSTERES Y TARJETAS DE PELÍCULA
+// =====================================================
+
+.poster {
+  width: 100%;
+  height: 230px;
+  object-fit: cover; // Tema 1.6: la imagen llena el hueco sin deformarse
+  border-radius: $radio-s;
+  background: $superficie-alta;
+
+  @media (min-width: $tablet) {
+    height: 270px;
+  }
+
+  // Póster generado cuando la película no tiene imagen
+  &--generated {
+    display: flex;
+    align-items: flex-end;
+    padding: $espacio-m;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+  }
+}
+
+// Bucle @each: una clase de color por cada elemento de la lista
+// (.poster--color-1, .poster--color-2, ...)
+$i: 1;
+@each $color in $colores-poster {
+  .poster--color-#{$i} {
+    background: linear-gradient(160deg, $color, $fondo);
+  }
+  $i: $i + 1;
+}
+
+// Rejilla de resultados (Tema 1.5 - CSS Grid)
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $espacio-m;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (min-width: $escritorio) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: $espacio-l;
+  }
+
+  @media (min-width: $ancho) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.card {
+  @include tarjeta;
+  position: relative;
+  padding: $espacio-s;
+  transition: transform $normal, box-shadow $normal;
+
+  &__link {
+    display: block;
+    border-radius: $radio-s;
+    overflow: hidden;
+  }
+
+  &__poster {
+    transition: transform 0.5s;
+  }
+
+  &__body {
+    padding: $espacio-s $espacio-xs 0;
+  }
+
+  &__title {
+    @include una-linea;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  &__meta {
+    margin: 0;
+    font-size: 0.8rem;
+    color: $texto-suave;
+  }
+
+  .fav-btn {
+    position: absolute;
+    top: $espacio-m;
+    right: $espacio-m;
+    width: 44px;
+    padding: 0;
+  }
+
+  // Microinteracción: la tarjeta sube y el póster hace zoom (transición CSS)
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+
+    .card__poster {
+      transform: scale(1.06);
+    }
+  }
+}
+
+.status {
+  min-height: 1.5em;
+  font-size: 0.875rem;
+  color: $texto-suave;
+}
+
+.empty {
+  @include tarjeta;
+  padding: $espacio-xl;
+  text-align: center;
+  color: $texto-suave;
+}

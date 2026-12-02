@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d0f17">
+    <title>My Little Netflix · Cuarta parte</title>
+
+    <!-- Bibliotecas incluidas en local (funcionan sin conexión) -->
+    <link rel="stylesheet" href="./libs/swiper-bundle.min.css">
+    <!-- CSS compilado con Live Sass Compiler desde ./styles/sass/style.scss -->
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+
+    <!-- ===================== CABECERA / NAVEGACIÓN ===================== -->
+    <header class="topbar">
+        <a class="brand" href="#home" navigation-type="swipe" animation-type="fade">
+            <svg class="brand__logo" viewBox="0 0 48 48">
+                <path class="brand__stroke" d="M10 40 V8 L24 30 L38 8 V40" />
+            </svg>
+            <span>My Little <strong>Netflix</strong></span>
+        </a>
+
+        <nav class="tabs">
+            <a href="#home" navigation-type="swipe" animation-type="fade" class="tabs__link">
+                <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="#movies" navigation-type="swipe" animation-type="slide" class="tabs__link">
+                <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+                <span>Buscar</span>
+            </a>
+            <a href="#details" navigation-type="swipe" animation-type="zoom" class="tabs__link">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+                <span>Detalles</span>
+            </a>
+            <a href="#profile" navigation-type="swipe" animation-type="rotate" class="tabs__link">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.4C1.5 8.3 3.6 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6C19.5 16.4 12 21 12 21z"/></svg>
+                <span>Favoritos</span>
+                <b class="tabs__badge" id="favCount">0</b>
+            </a>
+        </nav>
+    </header>
+
+    <!-- ===================== SECCIONES (SPA + Swiper) ===================== -->
+    <main class="swiper app" id="app">
+        <div class="swiper-wrapper">
+
+            <!-- INICIO -->
+            <section class="swiper-slide page page--home" id="home">
+                <div class="hero">
+                    <div class="hero__copy" data-animate>
+                        <p class="eyebrow">Cuarta parte · Tecnologías Móviles y Web</p>
+                        <h1>Tu cine, <em>a tu manera.</em></h1>
+                        <p>Busca películas, abre su ficha y organiza tus favoritas arrastrándolas entre «Por ver» y «Vistas». Desliza a izquierda y derecha para moverte por la app.</p>
+                        <div class="hero__actions">
+                            <a class="btn btn--primary" href="#movies" navigation-type="swipe" animation-type="slide">Explorar películas</a>
+                            <a class="btn btn--ghost" href="#modal-help" navigation-type="modal" animation-type="zoom">¿Cómo funciona?</a>
+                        </div>
+                    </div>
+                    <div class="hero__art" data-animate>
+                        <svg class="reel" viewBox="0 0 200 200">
+                            <circle class="reel__outer" cx="100" cy="100" r="88"/>
+                            <circle class="reel__hole" cx="100" cy="50" r="18"/>
+                            <circle class="reel__hole" cx="143" cy="125" r="18"/>
+                            <circle class="reel__hole" cx="57" cy="125" r="18"/>
+                            <circle class="reel__hub" cx="100" cy="100" r="9"/>
+                        </svg>
+                    </div>
+                </div>
+                <ol class="steps">
+                    <li data-animate><strong>01</strong> Busca en el catálogo o en TMDb</li>
+                    <li data-animate><strong>02</strong> Consulta la ficha de detalles</li>
+                    <li data-animate><strong>03</strong> Ordena tus favoritas arrastrando</li>
+                </ol>
+            </section>
+
+            <!-- BÚSQUEDA DE PELÍCULAS -->
+            <section class="swiper-slide page page--movies" id="movies">
+                <header class="page__header" data-animate>
+                    <div>
+                        <p class="eyebrow">Catálogo</p>
+                        <h2>Buscar películas</h2>
+                    </div>
+                    <form class="search" id="searchForm">
+                        <input id="searchInput" type="search" placeholder="Título, género o año…" autocomplete="off">
+                        <button class="btn btn--primary" type="submit">Buscar</button>
+                    </form>
+                </header>
+                <div class="source" data-animate>
+                    <span id="sourceLabel">Catálogo de demostración</span>
+                    <a href="#modal-tmdb" navigation-type="modal" animation-type="slide" class="link">Conectar TMDb</a>
+                </div>
+                <p class="status" id="searchStatus"></p>
+                <div class="grid" id="movieGrid"></div>
+            </section>
+
+            <!-- DETALLES DE PELÍCULA -->
+            <section class="swiper-slide page page--details" id="details">
+                <div id="detailView" class="detail">
+                    <div class="empty" data-animate>
+                        <p>Todavía no has elegido ninguna película.</p>
+                        <a class="btn btn--primary" href="#movies" navigation-type="swipe" animation-type="slide">Ir a buscar</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LISTA DE FAVORITOS -->
+            <section class="swiper-slide page page--profile" id="profile">
+                <header class="page__header" data-animate>
+                    <div>
+                        <p class="eyebrow">Tu espacio</p>
+                        <h2>Mis favoritos</h2>
+                        <p class="muted">Arrastra las tarjetas para reordenarlas o para moverlas entre listas.</p>
+                    </div>
+                    <a class="btn btn--ghost" href="#modal-clear" navigation-type="modal" animation-type="zoom">Vaciar listas</a>
+                </header>
+                <div class="board">
+                    <div class="board__column" data-animate>
+                        <h3>Por ver <span class="pill" id="countPending">0</span></h3>
+                        <ul class="dropzone" id="list-pending" data-list="pending"></ul>
+                    </div>
+                    <div class="board__column" data-animate>
+                        <h3>Vistas <span class="pill" id="countWatched">0</span></h3>
+                        <ul class="dropzone" id="list-watched" data-list="watched"></ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <div class="swiper-pagination"></div>
+    </main>
+
+    <!-- ===================== VENTANAS MODALES ===================== -->
+    <div class="modal" id="modal-help">
+        <div class="modal__backdrop"></div>
+        <div class="modal__dialog">
+            <button class="modal__close close-modal">×</button>
+            <h2 id="helpTitle">Cómo funciona</h2>
+            <ul class="checklist">
+                <li>Desliza con el dedo o el ratón para cambiar de sección, o usa el menú.</li>
+                <li>Pulsa una película para abrir su ficha de detalles.</li>
+                <li>Con el corazón la guardas en «Por ver».</li>
+                <li>En Favoritos, arrastra las tarjetas para ordenarlas o moverlas a «Vistas».</li>
+            </ul>
+            <a class="btn btn--primary close-modal" href="#movies" navigation-type="swipe" animation-type="slide">Empezar</a>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-tmdb">
+        <div class="modal__backdrop"></div>
+        <form class="modal__dialog" id="tmdbForm">
+            <button class="modal__close close-modal" type="button">×</button>
+            <h2 id="tmdbTitle">Conectar con TMDb</h2>
+            <p class="muted">Introduce tu <em>API Read Access Token</em> de TMDb (como en las partes 2 y 3). Solo se guarda en memoria hasta recargar la página.</p>
+            <input id="tmdbToken" type="password" placeholder="eyJhbGciOi…" autocomplete="off">
+            <div class="modal__actions">
+                <button class="btn btn--ghost" type="button" id="tmdbOff">Usar catálogo local</button>
+                <button class="btn btn--primary" type="submit">Conectar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal" id="modal-clear">
+        <div class="modal__backdrop"></div>
+        <div class="modal__dialog modal__dialog--small">
+            <h2 id="clearTitle">¿Vaciar las listas?</h2>
+            <p class="muted">Se eliminarán todas las películas de «Por ver» y «Vistas».</p>
+            <div class="modal__actions">
+                <button class="btn btn--ghost close-modal" type="button">Cancelar</button>
+                <button class="btn btn--danger" type="button" id="confirmClear">Vaciar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="./libs/swiper-bundle.min.js"></script>
+    <script src="./libs/anime.min.js"></script>
+    <script src="./libs/interact.min.js"></script>
+    <script src="./app/Movies.js"></script>
+    <script src="./app/Favorites.js"></script>
+    <script src="./app/Navigation.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+// =====================================================
+// My Little Netflix · Archivo principal de SASS
+// Se compila con Live Sass Compiler (VS Code) a styles/style.css
+// Los parciales (_nombre.scss) se importan sin el guion bajo.
+// =====================================================
+
+@import 'variables';
+@import 'mixins';
+@import 'base';
+@import 'layout';
+@import 'botones';
+@import 'tarjetas';
+@import 'modales';
+@import 'secciones';

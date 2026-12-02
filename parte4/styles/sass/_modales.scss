@@ -1,0 +1,141 @@
+// =====================================================
+// VENTANAS MODALES Y AVISO (TOAST)
+// Tema 3.3: para esconder no se usa display, sino visibility + opacity,
+// así el cambio se puede animar con una transición.
+// =====================================================
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end; // en móvil la ventana sale desde abajo
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity $normal, visibility $normal;
+
+  @media (min-width: $tablet) {
+    align-items: center;
+    padding: $espacio-l;
+  }
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  &__backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+  }
+
+  &__dialog {
+    @include tarjeta($superficie-alta);
+    position: relative;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: $espacio-l;
+    border-radius: 22px 22px 0 0;
+
+    @media (min-width: $tablet) {
+      max-width: 520px;
+      border-radius: 22px;
+    }
+
+    &--small {
+      @media (min-width: $tablet) {
+        max-width: 400px;
+      }
+    }
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      margin-bottom: $espacio-m;
+      padding: 0 $espacio-m;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: $radio-s;
+      background: $fondo;
+      color: $texto;
+      font-size: 0.95rem;
+
+      &:focus {
+        outline: 2px solid $rojo;
+      }
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: $espacio-s;
+    right: $espacio-s;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: $texto-suave;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: transform $normal, color $rapida;
+
+    &:hover {
+      color: $texto;
+      transform: rotate(90deg);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: $espacio-s;
+  }
+}
+
+.checklist {
+  margin: 0 0 $espacio-l;
+  padding-left: 20px;
+
+  li {
+    padding: $espacio-s 0;
+    border-bottom: 1px solid $borde;
+  }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: $alto-menu + $espacio-m;
+  z-index: 150;
+  max-width: 90%;
+  padding: 10px $espacio-m;
+  border-radius: 999px;
+  background: $texto;
+  color: $fondo;
+  font-size: 0.875rem;
+  font-weight: bold;
+  box-shadow: $sombra;
+  opacity: 0;
+  transform: translate(-50%, 20px);
+  transition: opacity $normal, transform $normal;
+  pointer-events: none;
+
+  @media (min-width: $escritorio) {
+    bottom: $espacio-xl;
+  }
+
+  &.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

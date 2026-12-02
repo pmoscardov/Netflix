@@ -1,0 +1,364 @@
+// =====================================================
+// ESTILOS DE CADA SECCIÓN
+// =====================================================
+
+// ---------- Inicio ----------
+.hero {
+  display: grid;
+  gap: $espacio-l;
+  align-items: center;
+  min-height: 55vh;
+
+  @media (min-width: $escritorio) {
+    grid-template-columns: 1.3fr 1fr;
+  }
+
+  h1 em {
+    display: block;
+    font-style: normal;
+    color: $rojo;
+  }
+
+  &__copy p {
+    max-width: 52ch;
+    font-size: 1.05rem;
+    color: $texto-suave;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacio-s;
+  }
+
+  &__art {
+    @include centrar-flex;
+  }
+}
+
+// Bobina SVG: gira con una animación CSS al pasar el ratón (Tema 3.3)
+.reel {
+  width: 260px;
+  height: 260px;
+  stroke: $rojo;
+  stroke-width: 4;
+  transform-origin: center;
+
+  &__outer {
+    stroke-width: 6;
+  }
+
+  &__hole {
+    fill: rgba($rojo, 0.12);
+  }
+
+  &__hub {
+    fill: $rojo;
+  }
+
+  &:hover {
+    animation: girar 2s linear infinite;
+  }
+}
+
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Logo SVG: el trazo de la "M" se dibuja al cargar la página
+// con stroke-dasharray y stroke-dashoffset (Tema 3.3)
+.brand__stroke {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: dibujar 1.4s ease-in-out forwards;
+}
+
+@keyframes dibujar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.steps {
+  display: grid;
+  gap: $espacio-m;
+  margin: $espacio-l 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  li {
+    @include tarjeta;
+    padding: $espacio-m;
+    color: $texto-suave;
+
+    strong {
+      display: block;
+      font-size: 1.75rem;
+      color: $texto;
+    }
+  }
+}
+
+// ---------- Búsqueda ----------
+.search {
+  display: flex;
+  gap: $espacio-s;
+  width: 100%;
+
+  @media (min-width: $tablet) {
+    width: auto;
+    min-width: 380px;
+  }
+
+  input {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 $espacio-m;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    background: $superficie;
+    color: $texto;
+    font-size: 0.95rem;
+
+    &:focus {
+      outline: 2px solid $rojo;
+    }
+  }
+}
+
+.source {
+  display: flex;
+  justify-content: space-between;
+  gap: $espacio-m;
+  margin-bottom: $espacio-s;
+  font-size: 0.875rem;
+  color: $texto-suave;
+}
+
+// ---------- Detalles ----------
+.detail {
+  &__back {
+    display: inline-block;
+    margin-bottom: $espacio-l;
+  }
+
+  &__layout {
+    display: grid;
+    gap: $espacio-l;
+
+    @media (min-width: $tablet) {
+      grid-template-columns: 240px 1fr;
+    }
+
+    @media (min-width: $escritorio) {
+      grid-template-columns: 320px 1fr;
+      gap: $espacio-xl;
+    }
+  }
+
+  &__poster {
+    max-width: 260px;
+    width: 100%;
+    margin: 0 auto;
+
+    .poster {
+      height: 380px;
+      border-radius: $radio;
+      box-shadow: $sombra;
+
+      @media (min-width: $escritorio) {
+        height: 470px;
+      }
+    }
+
+    @media (min-width: $tablet) {
+      max-width: none;
+    }
+  }
+
+  &__overview {
+    max-width: 60ch;
+    font-size: 1.05rem;
+    color: $texto-suave;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacio-s;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $espacio-s;
+  margin: 0 0 $espacio-m;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: $espacio-xs 10px;
+    border-radius: 999px;
+    background: $superficie-alta;
+    font-size: 0.8rem;
+  }
+
+  &__rating {
+    color: $amarillo;
+  }
+}
+
+// ---------- Favoritos: tablero con dos listas ----------
+.board {
+  display: grid;
+  gap: $espacio-l;
+
+  @media (min-width: $escritorio) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__column {
+    @include tarjeta;
+    padding: $espacio-m;
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: $espacio-s;
+    }
+  }
+}
+
+.pill {
+  padding: 0 $espacio-s;
+  border-radius: 999px;
+  background: $superficie-alta;
+  color: $texto-suave;
+  font-size: 0.8rem;
+}
+
+// Zona donde se pueden soltar tarjetas (dropzone de Interact.js)
+.dropzone {
+  min-height: 140px;
+  margin: 0;
+  padding: $espacio-xs $espacio-xs 56px; // hueco al final para soltar en la última posición
+  list-style: none;
+  border: 2px dashed transparent;
+  border-radius: $radio;
+  transition: border-color $normal, background $normal;
+
+  &.is-over {
+    border-color: $rojo;
+    background: rgba($rojo, 0.06);
+  }
+
+  &__empty {
+    @include centrar-flex;
+    min-height: 120px;
+    font-size: 0.875rem;
+    color: $texto-suave;
+  }
+}
+
+.fav-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 56px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: $espacio-s;
+  padding: $espacio-s;
+  border-top: 3px solid transparent;
+  border-radius: $radio;
+  background: $superficie-alta;
+  touch-action: none; // necesario para que Interact.js reciba los gestos táctiles
+  cursor: grab;
+  user-select: none;
+  transition: border-color $rapida;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: auto 56px 1fr auto;
+  }
+
+  &__grip {
+    color: $texto-suave;
+  }
+
+  .poster {
+    width: 56px;
+    height: 84px;
+    padding: 4px;
+    font-size: 0.5rem;
+    border-radius: 6px;
+  }
+
+  &__title {
+    @include una-linea;
+    display: block;
+    color: $texto;
+    font-weight: bold;
+    text-decoration: none;
+
+    &:hover {
+      color: $rojo;
+    }
+  }
+
+  &__meta {
+    font-size: 0.8rem;
+    color: $texto-suave;
+  }
+
+  &__tools {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: $espacio-xs;
+
+    @media (min-width: $tablet) {
+      grid-column: auto;
+    }
+
+    button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: $radio-s;
+      background: transparent;
+      color: $texto;
+      cursor: pointer;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      &:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+    }
+  }
+
+  // Mientras se arrastra
+  &.is-dragging {
+    z-index: 10;
+    cursor: grabbing;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    outline: 2px solid $rojo;
+  }
+
+  // Tarjeta sobre la que se va a soltar: línea roja arriba
+  &.drop-target {
+    border-top-color: $rojo;
+  }
+}

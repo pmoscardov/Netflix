@@ -9,3 +9,8 @@ Sirve la carpeta con `python3 -m http.server 8000` y abre http://localhost:8000.
 - La colección de películas y la lista de palabras se guardan por separado en el navegador. Puedes eliminar palabras desde **Mis palabras clave**.
 
 Para consultar TMDb, introduce tu propio **API Read Access Token** cuando la app lo pida. Se mantiene en memoria hasta recargar la página y se envía a TMDb en la cabecera Authorization. GitHub Pages sirve archivos estáticos y no distribuye ningún token compartido.
+
+## Cuarta parte: Arreglando un Netflix
+
+Está en la carpeta [`parte4/`](parte4/) ([ver la web](https://pmoscardov.github.io/Netflix/parte4/)). Usa Swiper, AnimeJS, Interact.js y SASS, y las instrucciones están en su propio README.
+

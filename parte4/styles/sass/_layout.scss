@@ -1,0 +1,196 @@
+// =====================================================
+// LAYOUT: cabecera, menú y contenedor de Swiper
+// =====================================================
+
+// ---------- Cabecera ----------
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: $alto-cabecera;
+  padding: 0 $espacio-m;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: $fondo;
+  border-bottom: 1px solid $borde;
+
+  @media (min-width: $escritorio) {
+    padding: 0 $espacio-xl;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $espacio-s;
+  color: $texto;
+  text-decoration: none;
+  font-size: 1.1rem;
+
+  strong {
+    color: $rojo;
+  }
+
+  &__logo {
+    width: 34px;
+    height: 34px;
+    stroke: $rojo;
+    stroke-width: 5;
+  }
+}
+
+// ---------- Menú: abajo en móvil, en la cabecera en escritorio ----------
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: $alto-menu;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: $superficie;
+  border-top: 1px solid $borde;
+
+  @media (min-width: $escritorio) {
+    position: static;
+    height: auto;
+    display: flex;
+    gap: $espacio-xs;
+    background: none;
+    border: 0;
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: $texto-suave;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-top: 3px solid transparent;
+    transition: color $rapida, background $normal, border-color $normal;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      transition: transform $normal;
+    }
+
+    @media (min-width: $escritorio) {
+      flex-direction: row;
+      gap: $espacio-s;
+      padding: $espacio-s $espacio-m;
+      border-top: 0;
+      border-radius: 999px;
+      font-size: 0.875rem;
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    &:hover {
+      color: $texto;
+
+      svg {
+        transform: translateY(-2px) scale(1.1);
+      }
+    }
+
+    &.is-active {
+      color: $texto;
+      border-top-color: $rojo;
+
+      svg {
+        stroke: $rojo;
+      }
+
+      @media (min-width: $escritorio) {
+        background: rgba($rojo, 0.16);
+      }
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 6px;
+    right: 22%;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: $rojo;
+    color: #fff;
+    font-size: 0.7rem;
+    line-height: 18px;
+    text-align: center;
+
+    @media (min-width: $escritorio) {
+      position: static;
+    }
+  }
+}
+
+// ---------- Contenedor de Swiper ----------
+.app {
+  position: fixed;
+  top: $alto-cabecera;
+  bottom: $alto-menu;
+  left: 0;
+  right: 0;
+
+  @media (min-width: $escritorio) {
+    bottom: 0;
+  }
+
+  // Puntos de paginación de Swiper
+  .swiper-pagination-bullet {
+    background: $texto-suave;
+    transition: width $normal;
+  }
+
+  .swiper-pagination-bullet-active {
+    width: 22px;
+    border-radius: 4px;
+    background: $rojo;
+  }
+}
+
+// Cada sección ocupa toda la diapositiva y tiene su propio scroll
+.page {
+  height: 100%;
+  overflow-y: auto;
+  padding: $espacio-l $espacio-m $espacio-xl * 2;
+
+  @media (min-width: $tablet) {
+    padding-left: $espacio-l;
+    padding-right: $espacio-l;
+  }
+
+  @media (min-width: $escritorio) {
+    padding: $espacio-xl $espacio-xl $espacio-xl * 2;
+  }
+
+  @media (min-width: $ancho) {
+    // Interpolación #{} dentro de calc (Tema 3.2.2)
+    padding-left: calc((100% - 1200px) / 2 + #{$espacio-xl});
+    padding-right: calc((100% - 1200px) / 2 + #{$espacio-xl});
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $espacio-m;
+    margin-bottom: $espacio-l;
+  }
+}

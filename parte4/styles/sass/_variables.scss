@@ -1,0 +1,47 @@
+// =====================================================
+// VARIABLES (Tema 3.2.2 - SASS: uso de variables)
+// =====================================================
+
+// Colores
+$rojo: #e50914;
+$rojo-hover: #f6121d;
+$fondo: #0d0f17;
+$superficie: #171a26;
+$superficie-alta: #20253a;
+$texto: #f4f5fb;
+$texto-suave: #9aa0b8;
+$verde: #2ecc8f;
+$amarillo: #f5b942;
+$borde: rgba(255, 255, 255, 0.1);
+
+// Lista de colores para los pósteres generados (se recorre con @each)
+$colores-poster: #8e44ad, #2980b9, #16a085, #d35400, #c0392b, #2c3e50;
+
+// Tipografía: tamaño base para trabajar con rem (diseño proporcional)
+$fuente: Arial, Helvetica, sans-serif;
+$fuente-base: 16px;
+
+// Espacios
+$espacio-xs: 4px;
+$espacio-s: 8px;
+$espacio-m: 16px;
+$espacio-l: 24px;
+$espacio-xl: 40px;
+
+// Bordes y sombras
+$radio: 14px;
+$radio-s: 8px;
+$sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+// Alturas de las barras
+$alto-cabecera: 64px;
+$alto-menu: 68px;
+
+// Puntos de ruptura (mobile first)
+$tablet: 640px;
+$escritorio: 960px;
+$ancho: 1280px;
+
+// Duración de las transiciones
+$rapida: 0.15s;
+$normal: 0.3s;
